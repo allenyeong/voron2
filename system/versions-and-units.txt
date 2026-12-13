@@ -1,0 +1,61 @@
+ M config/hardware/accelerometers/adxl345_rpi.cfg
+ M config/hardware/extruder/lgx_lite.cfg
+ M config/hardware/lights/neopixel_caselight.cfg
+ M config/hardware/lights/status_leds.cfg
+ M config/hardware/lights/status_leds_rainbow_barf.cfg
+ M macros/base/end_print.cfg
+ M macros/base/start_print.cfg
+ M macros/helpers/filament_swap.cfg
+?? config/hardware/accelerometers/lis2dw_ebb36gen2.cfg
+?? config/hardware/probes/.eddy_virtual.cfg.swp
+?? config/hardware/probes/eddy_virtual.cfg
+?? config/hardware/probes/voron_tap_ebb36gen2.cfg
+?? macros/helpers/test_speed.cfg
+---
+1d9a2b5
+---klipper
+716ec7c
+?? klippy/extras/gcode_shell_command.py
+?? klippy/extras/led_effect.py
+---moonraker
+73e8d79
+---
+# /etc/systemd/system/klipper.service
+[Unit]
+Description=Klipper 3D Printer Firmware SV1
+Documentation=https://www.klipper3d.org/
+After=network-online.target
+Wants=udev.target
+
+[Install]
+WantedBy=multi-user.target
+
+[Service]
+Type=simple
+User=allen
+RemainAfterExit=yes
+WorkingDirectory=/home/allen/klipper
+EnvironmentFile=/home/allen/printer_data/systemd/klipper.env
+ExecStart=/home/allen/klippy-env/bin/python $KLIPPER_ARGS
+Restart=always
+RestartSec=10
+
+# /etc/systemd/system/moonraker.service
+# systemd service file for moonraker
+[Unit]
+Description=API Server for Klipper SV1
+Requires=network-online.target
+After=network-online.target
+
+[Install]
+WantedBy=multi-user.target
+
+[Service]
+Type=simple
+User=allen
+SupplementaryGroups=moonraker-admin
+RemainAfterExit=yes
+EnvironmentFile=/home/allen/printer_data/systemd/moonraker.env
+ExecStart=/home/allen/moonraker-env/bin/python $MOONRAKER_ARGS
+Restart=always
+RestartSec=10
