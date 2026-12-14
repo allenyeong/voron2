@@ -127,3 +127,9 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# Voron2 runtime output
+printer_data_config/K-ShakeTune_results/
+printer_data_config/backups/
+printer_data_config/.moonraker.conf.bkp
+printer_data_config/*.pre-*
